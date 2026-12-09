@@ -1,0 +1,1011 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#111111">
+<title>!!Tube</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  color-scheme: dark;
+  --bg: #111;
+  --surface: #191919;
+  --surface-hover: #252525;
+  --text: #f2f2f2;
+  --muted: #888;
+  --border: #2b2b2b;
+  --accent: #fff;
+  --font: 'Roboto', sans-serif;
+  --columns: 3;
+  --gap: 22px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font);
+  font-size: 14px;
+}
+
+button, input, select {
+  font: inherit;
+}
+
+button {
+  color: inherit;
+  cursor: pointer;
+}
+
+button:disabled {
+  opacity: .5;
+  cursor: default;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+/* Header */
+
+header {
+  height: 58px;
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  padding: 0 22px;
+  background: var(--bg);
+  border-bottom: 1px solid var(--border);
+  gap: 16px;
+}
+
+.search {
+  display: flex;
+  width: min(580px, 80%);
+  height: 37px;
+  margin: auto;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+.search input {
+  flex: 1;
+  min-width: 0;
+  padding: 0 12px;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: var(--text);
+}
+
+.search button {
+  width: 43px;
+  border: 0;
+  border-left: 1px solid var(--border);
+  background: var(--surface);
+  font-size: 18px;
+}
+
+.icon {
+  width: 36px;
+  height: 36px;
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  font-size: 19px;
+}
+
+.icon:hover {
+  color: var(--text);
+}
+
+/* Main */
+
+main {
+  width: 100%;
+  max-width: 1650px;
+  margin: auto;
+  padding: 25px;
+}
+
+.page-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.page-heading h1 {
+  font-size: 19px;
+  font-weight: 500;
+  margin: 0;
+}
+
+.small-button {
+  background: transparent;
+  border: 1px solid var(--border);
+  padding: 7px 11px;
+  border-radius: 5px;
+  font-size: 12px;
+}
+
+.small-button:hover {
+  background: var(--surface-hover);
+}
+
+/* Videos */
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(var(--columns), minmax(0, 1fr));
+  gap: var(--gap);
+}
+
+.video {
+  min-width: 0;
+  cursor: pointer;
+}
+
+.thumbnail-wrap {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  background: var(--surface);
+  overflow: hidden;
+}
+
+.thumbnail {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: opacity .15s;
+}
+
+.video:hover .thumbnail {
+  opacity: .8;
+}
+
+.duration {
+  position: absolute;
+  bottom: 7px;
+  right: 7px;
+  padding: 3px 5px;
+  background: rgba(0,0,0,.8);
+  color: white;
+  font-size: 11px;
+  border-radius: 3px;
+}
+
+.video-title {
+  margin-top: 10px;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.45;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.video-meta {
+  margin-top: 5px;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+/* Loading and empty states */
+
+.status {
+  padding: 70px 15px;
+  text-align: center;
+  color: var(--muted);
+}
+
+.spinner {
+  width: 22px;
+  height: 22px;
+  border: 2px solid var(--border);
+  border-top-color: var(--text);
+  border-radius: 50%;
+  animation: spin .7s linear infinite;
+  margin: 0 auto 15px;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* Watch page */
+
+.back-button {
+  background: transparent;
+  border: 0;
+  color: var(--muted);
+  padding: 0;
+  margin-bottom: 17px;
+}
+
+.back-button:hover {
+  color: var(--text);
+}
+
+.watch-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 300px;
+  gap: 25px;
+}
+
+.player {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background: #000;
+}
+
+.player iframe {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.watch-title {
+  font-size: 20px;
+  font-weight: 500;
+  line-height: 1.4;
+  margin: 15px 0 8px;
+}
+
+.watch-meta {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.description {
+  margin-top: 18px;
+  padding: 14px;
+  background: var(--surface);
+  line-height: 1.6;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  border-radius: 5px;
+}
+
+.related-heading {
+  font-weight: 500;
+  margin: 0 0 15px;
+}
+
+.related-item {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 14px;
+  cursor: pointer;
+}
+
+.related-item img {
+  width: 125px;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  background: var(--surface);
+}
+
+.related-title {
+  font-size: 12px;
+  line-height: 1.4;
+  font-weight: 500;
+}
+
+.related-channel {
+  display: block;
+  color: var(--muted);
+  font-size: 11px;
+  margin-top: 5px;
+}
+
+/* Settings */
+
+.settings {
+  position: fixed;
+  top: 0;
+  right: -350px;
+  z-index: 10;
+  width: min(330px, 100%);
+  height: 100vh;
+  overflow-y: auto;
+  padding: 20px;
+  background: var(--surface);
+  border-left: 1px solid var(--border);
+  transition: right .2s;
+}
+
+.settings.open {
+  right: 0;
+}
+
+.settings-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 25px;
+}
+
+.settings-header h2 {
+  font-size: 18px;
+  font-weight: 500;
+}
+
+.settings-group {
+  padding: 15px 0;
+  border-top: 1px solid var(--border);
+}
+
+.settings-group h3 {
+  margin: 0 0 15px;
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: .8px;
+}
+
+.setting {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin: 13px 0;
+}
+
+.setting label {
+  font-size: 13px;
+}
+
+.setting select {
+  width: 130px;
+  padding: 7px;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  color: var(--text);
+  border-radius: 4px;
+}
+
+.setting input[type="color"] {
+  width: 35px;
+  height: 27px;
+  border: 0;
+  background: transparent;
+}
+
+.setting input[type="checkbox"] {
+  accent-color: var(--accent);
+}
+
+.reset {
+  width: 100%;
+  margin-top: 15px;
+  padding: 9px;
+  background: transparent;
+  border: 1px solid var(--border);
+  border-radius: 5px;
+}
+
+.reset:hover {
+  background: var(--surface-hover);
+}
+
+@media(max-width: 950px) {
+  .watch-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .related-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+}
+
+@media(max-width: 700px) {
+  main {
+    padding: 17px 12px;
+  }
+
+  header {
+    padding: 0 10px;
+  }
+
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px 10px;
+  }
+}
+
+@media(max-width: 430px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Customisation */
+
+body.light {
+  color-scheme: light;
+  --bg: #f7f7f7;
+  --surface: #fff;
+  --surface-hover: #eee;
+  --text: #171717;
+  --muted: #777;
+  --border: #ddd;
+  --accent: #171717;
+}
+
+body.compact {
+  --gap: 12px;
+}
+
+body.hide-meta .video-meta {
+  display: none;
+}
+
+body.hide-thumbnails .thumbnail-wrap {
+  display: none;
+}
+
+body.list .grid {
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+}
+
+body.list .video {
+  display: flex;
+  gap: 14px;
+}
+
+body.list .thumbnail-wrap {
+  width: 210px;
+  flex-shrink: 0;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <form class="search" id="searchForm">
+    <input id="searchInput" placeholder="Search videos..." autocomplete="off">
+    <button type="submit" aria-label="Search">⌕</button>
+  </form>
+
+  <button class="icon" id="settingsButton" aria-label="Settings">⚙</button>
+</header>
+
+<main>
+
+  <section id="homePage">
+    <div class="page-heading">
+      <h1 id="pageTitle">Popular videos</h1>
+      <button class="small-button" id="homeButton">Refresh</button>
+    </div>
+
+    <div class="grid" id="videoGrid"></div>
+
+    <div class="status" id="homeStatus" hidden></div>
+  </section>
+
+  <section id="watchPage" hidden>
+    <button class="back-button" id="backButton">← Back</button>
+
+    <div class="watch-layout">
+      <div>
+        <div class="player" id="player"></div>
+
+        <h1 class="watch-title" id="watchTitle"></h1>
+        <div class="watch-meta" id="watchMeta"></div>
+
+        <div class="description" id="watchDescription"></div>
+      </div>
+
+      <div>
+        <h3 class="related-heading">Related videos</h3>
+        <div id="relatedVideos"></div>
+        <div class="status" id="relatedStatus" hidden></div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<aside class="settings" id="settingsPanel">
+
+  <div class="settings-header">
+    <h2>Settings</h2>
+    <button class="icon" id="closeSettings">✕</button>
+  </div>
+
+  <div class="settings-group">
+    <h3>Appearance</h3>
+
+    <div class="setting">
+      <label for="theme">Theme</label>
+      <select id="theme">
+        <option value="dark">Dark</option>
+        <option value="light">Light</option>
+      </select>
+    </div>
+
+    <div class="setting">
+      <label for="accent">Accent colour</label>
+      <input type="color" id="accent" value="#ffffff">
+    </div>
+
+    <div class="setting">
+      <label for="font">Font</label>
+      <select id="font">
+        <option value="'Roboto',sans-serif">Roboto</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="settings-group">
+    <h3>Layout</h3>
+
+    <div class="setting">
+      <label for="view">View</label>
+      <select id="view">
+        <option value="grid">Grid</option>
+        <option value="list">List</option>
+      </select>
+    </div>
+
+    <div class="setting">
+      <label for="columns">Columns</label>
+      <select id="columns">
+        <option value="2">2</option>
+        <option value="3">3</option>
+        <option value="4">4</option>
+        <option value="5">5</option>
+      </select>
+    </div>
+
+    <div class="setting">
+      <label for="density">Density</label>
+      <select id="density">
+        <option value="normal">Normal</option>
+        <option value="compact">Compact</option>
+      </select>
+    </div>
+
+    <div class="setting">
+      <label for="metadata">Video metadata</label>
+      <input type="checkbox" id="metadata" checked>
+    </div>
+
+    <div class="setting">
+      <label for="thumbnails">Thumbnails</label>
+      <input type="checkbox" id="thumbnails" checked>
+    </div>
+  </div>
+
+  <button class="reset" id="resetSettings">Reset settings</button>
+
+</aside>
+
+<script>
+const $ = id => document.getElementById(id);
+
+let currentVideos = [];
+let previousVideos = [];
+let currentVideo = null;
+let searchRequest = 0;
+let relatedRequest = 0;
+
+const DEFAULT_SETTINGS = {
+  theme: "dark",
+  accent: "#ffffff",
+  font: "'Roboto',sans-serif",
+  view: "grid",
+  columns: "3",
+  density: "normal",
+  metadata: true,
+  thumbnails: true
+};
+
+let settings = { ...DEFAULT_SETTINGS };
+
+function formatViews(number) {
+  if (!number) return "0 views";
+
+  return new Intl.NumberFormat("en", {
+    notation: "compact",
+    maximumFractionDigits: 1
+  }).format(number) + " views";
+}
+
+function formatDate(date) {
+  if (!date) return "";
+
+  const time = new Date(date);
+
+  if (Number.isNaN(time.getTime())) return "";
+
+  return time.toLocaleDateString(undefined, {
+    year: "numeric",
+    month: "short",
+    day: "numeric"
+  });
+}
+
+function setStatus(element, message, loading = false) {
+  element.hidden = false;
+  element.innerHTML = loading
+    ? `<div class="spinner"></div>${message}`
+    : message;
+}
+
+function clearStatus(element) {
+  element.hidden = true;
+  element.innerHTML = "";
+}
+
+async function api(action, params = {}) {
+  const query = new URLSearchParams({
+    action,
+    ...params
+  });
+
+  const response = await fetch(`/api/youtube?${query}`);
+  const data = await response.json();
+
+  if (!response.ok) {
+    throw new Error(data.error || "Something went wrong.");
+  }
+
+  return data;
+}
+
+function renderVideos(videos) {
+  currentVideos = videos;
+
+  $("videoGrid").innerHTML = videos.map((video, index) => `
+    <article class="video" data-index="${index}">
+      <div class="thumbnail-wrap">
+        <img
+          class="thumbnail"
+          src="${escapeHTML(video.thumbnail)}"
+          alt=""
+          loading="lazy"
+        >
+        ${video.duration ? `<span class="duration">${escapeHTML(video.duration)}</span>` : ""}
+      </div>
+
+      <div class="video-title">${escapeHTML(video.title)}</div>
+
+      <div class="video-meta">
+        ${escapeHTML(video.channel)}<br>
+        ${formatViews(video.views)} · ${formatDate(video.publishedAt)}
+      </div>
+    </article>
+  `).join("");
+
+  document.querySelectorAll(".video").forEach(card => {
+    card.addEventListener("click", () => {
+      const index = Number(card.dataset.index);
+      openVideo(currentVideos[index]);
+    });
+  });
+}
+
+function escapeHTML(value) {
+  return String(value ?? "").replace(/[&<>"']/g, char => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#039;"
+  })[char]);
+}
+
+async function loadPopular() {
+  const request = ++searchRequest;
+
+  $("homePage").hidden = false;
+  $("watchPage").hidden = true;
+  $("pageTitle").textContent = "Popular videos";
+
+  $("videoGrid").innerHTML = "";
+  setStatus($("homeStatus"), "Loading videos...", true);
+
+  try {
+    const data = await api("popular");
+
+    if (request !== searchRequest) return;
+
+    renderVideos(data.videos || []);
+    clearStatus($("homeStatus"));
+
+    if (!data.videos?.length) {
+      setStatus($("homeStatus"), "No videos found.");
+    }
+  } catch (error) {
+    if (request !== searchRequest) return;
+
+    setStatus(
+      $("homeStatus"),
+      escapeHTML(error.message)
+    );
+  }
+}
+
+async function searchVideos(query) {
+  const request = ++searchRequest;
+
+  $("homePage").hidden = false;
+  $("watchPage").hidden = true;
+  $("pageTitle").textContent = `Results for "${query}"`;
+
+  $("videoGrid").innerHTML = "";
+  setStatus($("homeStatus"), "Searching...", true);
+
+  try {
+    const data = await api("search", { q: query });
+
+    if (request !== searchRequest) return;
+
+    renderVideos(data.videos || []);
+    clearStatus($("homeStatus"));
+
+    if (!data.videos?.length) {
+      setStatus($("homeStatus"), "No results found.");
+    }
+  } catch (error) {
+    if (request !== searchRequest) return;
+
+    setStatus($("homeStatus"), escapeHTML(error.message));
+  }
+}
+
+async function openVideo(video) {
+  if (!video) return;
+
+  currentVideo = video;
+  previousVideos = [...currentVideos];
+
+  $("homePage").hidden = true;
+  $("watchPage").hidden = false;
+
+  $("watchTitle").textContent = video.title;
+  $("watchMeta").textContent =
+    `${video.channel} · ${formatViews(video.views)} · ${formatDate(video.publishedAt)}`;
+
+  $("watchDescription").textContent =
+    video.description || "No description available.";
+
+  $("player").innerHTML = `
+    <iframe
+      src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(video.id)}?autoplay=1&rel=0"
+      title="${escapeHTML(video.title)}"
+      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+      referrerpolicy="strict-origin-when-cross-origin"
+      allowfullscreen
+    ></iframe>
+  `;
+
+  loadRelated(video.id);
+
+  window.scrollTo({ top: 0, behavior: "instant" });
+}
+
+async function loadRelated(videoId) {
+  const request = ++relatedRequest;
+
+  $("relatedVideos").innerHTML = "";
+  setStatus($("relatedStatus"), "Loading...", true);
+
+  try {
+    const data = await api("related", { id: videoId });
+
+    if (request !== relatedRequest) return;
+
+    const videos = data.videos || [];
+
+    $("relatedVideos").innerHTML = videos.map(video => `
+      <div class="related-item" data-id="${escapeHTML(video.id)}">
+        <img src="${escapeHTML(video.thumbnail)}" alt="" loading="lazy">
+        <div>
+          <div class="related-title">${escapeHTML(video.title)}</div>
+          <small class="related-channel">${escapeHTML(video.channel)}</small>
+        </div>
+      </div>
+    `).join("");
+
+    clearStatus($("relatedStatus"));
+
+    if (!videos.length) {
+      setStatus($("relatedStatus"), "No related videos found.");
+    }
+
+    document.querySelectorAll(".related-item").forEach(item => {
+      item.addEventListener("click", () => {
+        const video = videos.find(v => v.id === item.dataset.id);
+        if (video) openVideo(video);
+      });
+    });
+
+  } catch (error) {
+    if (request !== relatedRequest) return;
+
+    setStatus($("relatedStatus"), escapeHTML(error.message));
+  }
+}
+
+function goBack() {
+  $("watchPage").hidden = true;
+  $("homePage").hidden = false;
+
+  $("player").innerHTML = "";
+  currentVideo = null;
+
+  window.scrollTo({ top: 0, behavior: "instant" });
+}
+
+$("searchForm").addEventListener("submit", event => {
+  event.preventDefault();
+
+  const query = $("searchInput").value.trim();
+
+  if (query) {
+    searchVideos(query);
+  }
+});
+
+$("homeButton").addEventListener("click", loadPopular);
+$("backButton").addEventListener("click", goBack);
+
+$("settingsButton").addEventListener("click", () => {
+  $("settingsPanel").classList.add("open");
+});
+
+$("closeSettings").addEventListener("click", () => {
+  $("settingsPanel").classList.remove("open");
+});
+
+/* Settings */
+
+function loadSettings() {
+  try {
+    const saved = localStorage.getItem("video-client-settings");
+
+    if (saved) {
+      settings = {
+        ...DEFAULT_SETTINGS,
+        ...JSON.parse(saved)
+      };
+    }
+  } catch {
+    settings = { ...DEFAULT_SETTINGS };
+  }
+
+  $("theme").value = settings.theme;
+  $("accent").value = settings.accent;
+  $("font").value = settings.font;
+  $("view").value = settings.view;
+  $("columns").value = settings.columns;
+  $("density").value = settings.density;
+  $("metadata").checked = settings.metadata;
+  $("thumbnails").checked = settings.thumbnails;
+
+  applySettings();
+}
+
+function saveSettings() {
+  try {
+    localStorage.setItem(
+      "video-client-settings",
+      JSON.stringify(settings)
+    );
+  } catch (error) {
+    console.warn("Could not save settings:", error);
+  }
+}
+
+function applySettings() {
+  document.body.classList.toggle(
+    "light",
+    settings.theme === "light"
+  );
+
+  document.body.classList.toggle(
+    "list",
+    settings.view === "list"
+  );
+
+  document.body.classList.toggle(
+    "compact",
+    settings.density === "compact"
+  );
+
+  document.body.classList.toggle(
+    "hide-meta",
+    !settings.metadata
+  );
+
+  document.body.classList.toggle(
+    "hide-thumbnails",
+    !settings.thumbnails
+  );
+
+  document.documentElement.style.setProperty(
+    "--columns",
+    settings.columns
+  );
+
+  document.documentElement.style.setProperty(
+    "--accent",
+    settings.accent
+  );
+
+  document.documentElement.style.setProperty(
+    "--font",
+    settings.font
+  );
+}
+
+function updateSetting(id, value) {
+  settings[id] = value;
+  applySettings();
+  saveSettings();
+}
+
+[
+  ["theme", "theme"],
+  ["accent", "accent"],
+  ["font", "font"],
+  ["view", "view"],
+  ["columns", "columns"],
+  ["density", "density"]
+].forEach(([element, key]) => {
+  $(element).addEventListener("change", () => {
+    updateSetting(key, $(element).value);
+  });
+});
+
+[
+  ["metadata", "metadata"],
+  ["thumbnails", "thumbnails"]
+].forEach(([element, key]) => {
+  $(element).addEventListener("change", () => {
+    updateSetting(key, $(element).checked);
+  });
+});
+
+$("resetSettings").addEventListener("click", () => {
+  settings = { ...DEFAULT_SETTINGS };
+
+  localStorage.removeItem("video-client-settings");
+
+  loadSettings();
+});
+
+/* Start */
+
+loadSettings();
+loadPopular();
+</script>
+
+</body>
+</html>
