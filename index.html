@@ -495,7 +495,7 @@ async function api(action, params = {}) {
         throw new Error(data.error || "Something went wrong.");
     }
 
-    return data.items || [];
+    return data.videos || data.items || [];
 }
 
 function escapeHTML(value = "") {
